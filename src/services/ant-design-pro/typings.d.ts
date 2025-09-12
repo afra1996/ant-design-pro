@@ -21,6 +21,7 @@ declare namespace API {
     };
     address?: string;
     phone?: string;
+    permissions?: string[];
   };
 
   type LoginResult = {

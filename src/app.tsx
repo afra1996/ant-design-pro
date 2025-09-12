@@ -1,7 +1,9 @@
+// 应用运行时配置文件，可以修改和扩展umi的默认配置
 import { LinkOutlined } from '@ant-design/icons';
 import type { Settings as LayoutSettings } from '@ant-design/pro-components';
 import { SettingDrawer } from '@ant-design/pro-components';
 import type { RequestConfig, RunTimeLayoutConfig } from '@umijs/max';
+// 导入 Umi.js 的 history 对象（用于路由导航）和 Link 组件（用于路由链接）。
 import { history, Link } from '@umijs/max';
 import React from 'react';
 import {
@@ -11,9 +13,11 @@ import {
   Question,
   SelectLang,
 } from '@/components';
+// 从 API 服务中导入 currentUser 函数并重命名为 queryCurrentUser，用于获取当前用户信息。
 import { currentUser as queryCurrentUser } from '@/services/ant-design-pro/api';
 import defaultSettings from '../config/defaultSettings';
 import { errorConfig } from './requestErrorConfig';
+// 导入 Ant Design v5 对 React 19 的兼容性补丁。
 import '@ant-design/v5-patch-for-react-19';
 
 const isDev = process.env.NODE_ENV === 'development';
@@ -22,6 +26,7 @@ const loginPath = '/user/login';
 
 /**
  * @see https://umijs.org/docs/api/runtime-config#getinitialstate
+ * 定义 getInitialState 函数，这是 Umi.js 的运行时配置函数，用于初始化应用状态。该函数返回一个包含以下属性的 Promise
  * */
 export async function getInitialState(): Promise<{
   settings?: Partial<LayoutSettings>;
@@ -116,6 +121,7 @@ export const layout: RunTimeLayoutConfig = ({
           </Link>,
         ]
       : [],
+    //不渲染菜单头部
     menuHeaderRender: undefined,
     // 自定义 403 页面
     // unAccessible: <div>unAccessible</div>,

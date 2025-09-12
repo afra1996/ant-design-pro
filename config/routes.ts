@@ -60,4 +60,25 @@ export default [
     layout: false,
     path: './*',
   },
+  {
+    path: '/system',
+    name: '后台管理',
+    icon: 'experiment',
+    routes: [
+      {
+        path: '/system',
+        redirect: '/system/page1',
+      },
+      {
+        path: '/system/page1',
+        name: '菜单管理',
+        component: './system/page1',
+      },
+      {
+        path: '/system/page2',
+        name: '用户管理',
+        component: './system/page2',
+      },
+    ],
+  },
 ];
